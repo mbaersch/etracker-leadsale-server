@@ -135,20 +135,22 @@ function operation() {
   return str(eventData.event_name) === 'refund' ? 'orderCancellation' : 'orderConfirmation';
 }
 
-// etracker expects standard base64 in the path: "+" must be encoded, while an encoded "/" (%2F) is rejected.
-function encodeOrderNumber(orderNumber) {
-  return toBase64(orderNumber).split('+').join('%2B');
-}
-
 const accountId = str(data.accountId);
 const orderNumber = str(data.orderNumber) || str(eventData.transaction_id);
+// etracker expects standard base64 in the path. "+" must be encoded. A "/" cannot be sent: etracker rejects it
+// encoded (%2F) and ignores the order unencoded. Plain order numbers (letters, digits, "-") never contain it.
+const encoded = toBase64(orderNumber);
 
 if (orderNumber === '') {
   log('Not sent: no order number (transaction_id).');
   data.gtmOnSuccess();
+} else if (encoded.indexOf('/') >= 0) {
+  log('Not sent: the etracker API cannot handle the order number ' + orderNumber +
+    ' (its base64 form contains "/").');
+  data.gtmOnFailure();
 } else {
   const op = operation();
-  sendHttpRequest(API_URL + op + '/' + accountId + '/' + encodeOrderNumber(orderNumber),
+  sendHttpRequest(API_URL + op + '/' + accountId + '/' + encoded.split('+').join('%2B'),
     function (statusCode, headers, body) {
       if (statusCode >= 200 && statusCode < 300) {
         data.gtmOnSuccess();
@@ -271,15 +273,21 @@ scenarios:
     runCode(mockData);
 
     assertThat(requests[0].url).isEqualTo('https://www.etracker.de/api/v6/orderCancellation/123456/T1JERVItNw==');
-- name: Plus in base64 is encoded, slash is kept
+- name: Plus in base64 is encoded
   code: |-
-    eventData.transaction_id = 'A-??>';
-    runCode(mockData);
     eventData.transaction_id = 'A-ü?~';
+
     runCode(mockData);
 
-    assertThat(requests[0].url).isEqualTo('https://www.etracker.de/api/v6/orderConfirmation/123456/QS0/Pz4=');
-    assertThat(requests[1].url).isEqualTo('https://www.etracker.de/api/v6/orderConfirmation/123456/QS3DvD9%2B');
+    assertThat(requests[0].url).isEqualTo('https://www.etracker.de/api/v6/orderConfirmation/123456/QS3DvD9%2B');
+- name: Slash in base64 fails without request
+  code: |-
+    eventData.transaction_id = 'A-??>';
+
+    runCode(mockData);
+
+    assertThat(requests.length).isEqualTo(0);
+    assertApi('gtmOnFailure').wasCalled();
 - name: Without order number nothing is sent
   code: |-
     eventData.transaction_id = undefined;
@@ -320,4 +328,4 @@ setup: |-
 
 ___NOTES___
 
-Created on 09.12.2026, 13:22:48
+Created on 09.12.2026, 16:27:58

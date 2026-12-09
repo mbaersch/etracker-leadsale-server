@@ -33,15 +33,19 @@ number are not sent.
 ## Notes
 
 - etracker responds with 200 for unknown order numbers and account IDs as well. Whether a confirmation or
-  cancellation worked is only visible in the order reports of etracker.
+  cancellation worked is only visible in the order reports of etracker: a confirmed lead keeps its values
+  under *Order* and gets the same values under *Lead to Sale*, not under *Purchase*.
 - The API needs no authentication: the account ID and the order number are enough. Treat order numbers in
   URLs and logs accordingly.
-- The order number is sent base64 encoded in the URL path. A `+` is URL encoded, a `/` is kept, as etracker
-  rejects an encoded `/`.
+- The order number is sent base64 encoded in the URL path. Order numbers whose base64 form contains a `/`
+  cannot be sent: etracker rejects an encoded `/` and ignores the order with an unencoded one. The tag fails
+  for them with a message in the console. This only happens with `?` or some non-ASCII
+  characters; order numbers with other ASCII characters, e.g. letters, digits, `-`, `_` and `.`, are not affected.
 
 ## Debugging
 
-The tag fails if etracker responds with a status other than 2xx, e.g. for an account ID that is not a number.
+The tag fails if etracker responds with a status other than 2xx, e.g. for an account ID that is not a number,
+or if the order number cannot be sent (see above).
 Errors are written to the console in preview mode, prefixed with `[etracker Lead to Sale tag]`.
 
 ## Permissions
