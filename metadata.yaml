@@ -1,0 +1,5 @@
+homepage: "https://github.com/mbaersch/etracker-leadsale-server"
+documentation: "https://github.com/mbaersch/etracker-leadsale-server#readme"
+versions:
+  - sha: 5061661045f792e9d9ecc34617407c930fe85712
+    changeNotes: Initial release.
