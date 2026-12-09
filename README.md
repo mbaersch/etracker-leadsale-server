@@ -10,6 +10,7 @@ Orders can be sent to etracker with the companion template
 in the browser.
 
 This template is not affiliated with or supported by etracker.
+
 ![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/etracker-leadsale-server) ![License](https://img.shields.io/github/license/mbaersch/etracker-leadsale-server)
 
 ## Setup
