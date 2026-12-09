@@ -1,4 +1,4 @@
-# etracker Lead to Sale (unofficial) – Server-side GTM Tag Template
+# etracker Lead to Sale Confirmation API (unofficial) – Server-side GTM Tag Template
 
 An **unofficial** server-side Google Tag Manager tag template for the
 [etracker Lead to Sale Confirmation API](https://ws.etracker.com/openapi/leadsale.yaml). It confirms orders
@@ -6,7 +6,7 @@ sent to etracker as leads (status *lead* becomes *sale*) or cancels orders, e.g.
 refund is made.
 
 Orders can be sent to etracker with the companion template
-[etracker Conversions & Events (unofficial) – Server-side](https://github.com/mbaersch/etracker-tag-server) or with the etracker code
+[etracker Conversion API (unofficial) – Server-side](https://github.com/mbaersch/etracker-tag-server) or with the etracker code
 in the browser.
 
 This template is not affiliated with or supported by etracker.

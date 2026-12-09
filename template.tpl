@@ -13,7 +13,7 @@ ___INFO___
   "id": "cvt_temp_public_id",
   "version": 1,
   "securityGroups": [],
-  "displayName": "etracker Lead to Sale (unofficial)",
+  "displayName": "etracker Lead to Sale Confirmation API (unofficial)",
   "categories": [
     "CONVERSIONS",
     "ANALYTICS"
@@ -328,4 +328,4 @@ setup: |-
 
 ___NOTES___
 
-Created on 09.12.2026, 16:27:58
+Created on 09.12.2026, 13:22:48
