@@ -6,7 +6,7 @@ sent to etracker as leads (status *lead* becomes *sale*) or cancels orders, e.g.
 refund is made.
 
 Orders can be sent to etracker with the companion template
-[etracker (unofficial) – Server-side](https://github.com/mbaersch/etracker-tag-server) or with the etracker code
+[etracker Conversions & Events (unofficial) – Server-side](https://github.com/mbaersch/etracker-tag-server) or with the etracker code
 in the browser.
 
 This template is not affiliated with or supported by etracker.
