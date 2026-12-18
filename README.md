@@ -21,6 +21,8 @@ This template is not affiliated with or supported by etracker.
 The account ID is the number shown in the etracker account settings next to the domain. It is not the account
 key (`data-secure-code`) of the tracking code.
 
+![Tag configuration](res/etracker-lead-template.jpg)
+
 ## Actions
 
 | Action | Request |
